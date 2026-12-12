@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A(x)=\\sum_{n\\geq 1}a(n)x^n$ be the formal power series with integer coefficients and $a(1)=1$",
+      "id": "normalized-integral-series",
+      "lean_fragment": "∀ A : PowerSeries ℤ,\n    PowerSeries.constantCoeff A = 0 →\n    PowerSeries.coeff 1 A = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$A\\bigl(xA(x)-3xA(x)^2\\bigr)=x^2.$$",
+      "id": "formal-substitution-identity",
+      "lean_fragment": "A.subst (PowerSeries.X * A - 3 * PowerSeries.X * A ^ 2) = PowerSeries.X ^ 2 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every integer index $n>3$,",
+      "id": "indices-above-three",
+      "lean_fragment": "∀ n : ℕ, 3 < n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$a(n)\\equiv 1\\pmod{9}$ if and only if $n=4^k+1$ for some nonnegative integer $k$.",
+      "id": "remainder-one-equivalence",
+      "lean_fragment": "(PowerSeries.coeff n A % 9 = 1 ↔ ∃ k : ℕ, n = 4 ^ k + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If there is no such $k$, then $9$ divides $a(n)$.",
+      "id": "divisibility-outside-power-class",
+      "lean_fragment": "(¬ (∃ k : ℕ, n = 4 ^ k + 1) → 9 ∣ PowerSeries.coeff n A)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-fa22834fba3ccc1025477d6ebf1ccecbefd90be7",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement specifies the normalized series by its composition identity and records both the proposed equivalence for remainder one and the divisibility condition at the other indices.",
+      "credit": "The conjecture appears in the second comment of the entry credited to Paul D. Hanna. Danial Asaria supplied the counterexample at index five in the signed note dated July twenty-six, 2026.",
+      "motivation": "The conjecture asks whether the index determines the remainder upon division by nine for coefficients of the normalized integer generating series.",
+      "statement": "Does the following hold for the series below? For every integer index $n>3$, $a(n)\\equiv 1\\pmod{9}$ if and only if $n=4^k+1$ for some nonnegative integer $k$. If there is no such $k$, then $9$ divides $a(n)$.",
+      "title": "Hanna’s modulo nine conjecture for OEIS A396843"
+    },
+    "zh": {
+      "contribution": "形式化陈述用复合恒等式刻画归一化级数，保留余一与指定下标形式之间的双向关系，以及其余下标处的整除条件。",
+      "credit": "猜想见于 Paul D. Hanna 署名条目的第二条评论。Danial Asaria 在二零二六年七月二十六日的署名附注中给出下标为五的反例。",
+      "motivation": "这项猜想考察归一化整系数生成级数中，系数除以九的余数是否可按下标分类。",
+      "statement": "下述断言对下文定义的数列是否成立？对每个整数下标 $n>3$，$a(n)\\equiv 1\\pmod{9}$ 当且仅当存在非负整数 $k$ 使 $n=4^k+1$。若不存在这样的 $k$，则 $9$ 整除 $a(n)$。",
+      "title": "Hanna 关于 OEIS A396843 的模九猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-235741-BC48-HannaA396843CoefficientCongruencesModuloNine",
+  "review_scope": {
+    "boundary_cases": "The lower bound excludes indices through three. Exponent zero gives index two, while exponent one gives the allowed index five.",
+    "correspondence": {
+      "conclusion": "Remainder one is equivalent to the index being one more than a power of four with nonnegative integer exponent. Outside that class, nine is required to divide the coefficient.",
+      "correspondence": "The Lean proposition uses integer formal power series and the same composition, then states the biconditional and the outside-class implication as a conjunction.",
+      "definitions": "The entry heading gives the composition identity. The Formula and Example sections give the integer generating series starting at degree one with leading coefficient one.",
+      "hypotheses": "The series has zero constant coefficient, linear coefficient one and the stated composition identity. The coefficient question ranges over indices greater than three.",
+      "reviewer": "site-review-pCg_ZY6PHLUpmgwiNrAFrBHVjc4ajjOcWZZv6CD7CX8",
+      "scope": "The target preserves the conjecture in the second comment. Both residue clauses are included, and the refutation in the appended signed note is credited to Danial Asaria in the prior-solution reference.",
+      "source_statement": "The second Comments item of OEIS entry A396843 asks for an index classification of coefficient remainders modulo nine."
+    },
+    "dependencies": "The definitions use Mathlib integer arithmetic and formal power series with coefficient extraction and composition. The proposition has no dependency on a proof of the separate parity conjecture.",
+    "domains": "The coefficients lie in the integers and the indices above three coincide with the corresponding natural numbers. The exponents are nonnegative integers.",
+    "nonvacuity": "In the normalized series the inner argument starts in degree two with leading coefficient one. Successive coefficient comparisons uniquely determine the integral series. The entry gives the needed coefficients for the signed example.",
+    "preparer": "site-publication-fa22834fba3ccc1025477d6ebf1ccecbefd90be7",
+    "reviewer": "site-review-pCg_ZY6PHLUpmgwiNrAFrBHVjc4ajjOcWZZv6CD7CX8",
+    "source_sha256": "bba6d14759fbf8ef2987197af21962f2450091a3e9d8c474ec80685d2ec22aa8",
+    "target_digest": "387add4706d544e76378c7324f24301fe965d4c099b9a6dee754fa1e88f85efc"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "The second item in the Comments section of OEIS entry A396843. The opening line of the Formula section and the first two lines of the Example section specify the generating series.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna is credited as the entry author. Danial Asaria refuted the conjecture with a counterexample in the note dated July 26, 2026.",
+    "revision": "fa22834fba3ccc1025477d6ebf1ccecbefd90be7",
+    "sha256": "bba6d14759fbf8ef2987197af21962f2450091a3e9d8c474ec80685d2ec22aa8"
+  },
+  "source_digest": "bba6d14759fbf8ef2987197af21962f2450091a3e9d8c474ec80685d2ec22aa8",
+  "sources": {
+    "README.md": {
+      "sha256": "bba6d14759fbf8ef2987197af21962f2450091a3e9d8c474ec80685d2ec22aa8"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ A : PowerSeries ℤ,\n    PowerSeries.constantCoeff A = 0 →\n    PowerSeries.coeff 1 A = 1 →\n    A.subst (PowerSeries.X * A - 3 * PowerSeries.X * A ^ 2) = PowerSeries.X ^ 2 →\n    ∀ n : ℕ, 3 < n →\n      (PowerSeries.coeff n A % 9 = 1 ↔ ∃ k : ℕ, n = 4 ^ k + 1) ∧\n        (¬ (∃ k : ℕ, n = 4 ^ k + 1) → 9 ∣ PowerSeries.coeff n A)\n",
+    "state": "preparing",
+    "target_digest": "387add4706d544e76378c7324f24301fe965d4c099b9a6dee754fa1e88f85efc"
+  },
+  "target_id": "proposition"
+}

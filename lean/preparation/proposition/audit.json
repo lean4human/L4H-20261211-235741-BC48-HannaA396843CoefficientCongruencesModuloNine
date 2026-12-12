@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Degree zero is absent from the expansion and degree one has the stated coefficient. Neither is tested by the modulo nine claim.",
+      "clause": "normalized-integral-series",
+      "conclusion": "For each series satisfying the normalization and defining identity, the following clauses apply to its actual integer coefficients.",
+      "definitions": "The source series starts at degree one, so its coefficient at degree zero vanishes, and its degree one coefficient is one.",
+      "dependencies": "The normalization uses the coefficient and constant coefficient maps for Mathlib formal power series over the integers.",
+      "hypotheses": "Both coefficient restrictions are antecedents on the series. The linear coefficient is explicitly fixed by the leading term in the OEIS example.",
+      "nonvacuity": "The example exhibits the intended leading terms. Comparing each successive coefficient in the identity determines the remaining integer coefficients recursively.",
+      "quantifiers": "Lean ranges over integer formal power series and imposes the two normalization conditions before any coefficient claim.",
+      "scope_and_credit": "The expansion, offset and leading term belong to the Formula, Offset and Example sections of the Paul D. Hanna entry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inner series starts in degree two, with coefficient one there. The constant term vanishes, so the formal substitution is defined.",
+      "clause": "formal-substitution-identity",
+      "conclusion": "The composition equals the square of the formal variable. This equality is the final antecedent of the coefficient assertion.",
+      "definitions": "Lean substitutes the difference of the variable times the series and three times the variable times its square into that same series.",
+      "dependencies": "Mathlib supplies multiplication, integer numerals, powers and formal substitution of power series. No analytic convergence hypothesis enters the identity.",
+      "hypotheses": "The defining identity is imposed together with vanishing constant coefficient and linear coefficient one, as for the original generating series.",
+      "nonvacuity": "At each higher degree, the next unknown coefficient occurs with multiplier one through the linear outer term. Recursive comparison both supplies and fixes it.",
+      "quantifiers": "The equation is a single identity of formal power series for the series bound by the outer universal quantifier.",
+      "scope_and_credit": "The equation is stated in the OEIS entry heading and repeated in the Example section. The Lean equation refers to that same series.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The index three is excluded. Four is the first allowed index, and the published counterexample at five is also in range.",
+      "clause": "indices-above-three",
+      "conclusion": "The equivalence and the divisibility condition are both required at each index in the specified range.",
+      "definitions": "The index in the source selects the coefficient at the corresponding power of the formal variable, represented by the natural index in Lean.",
+      "dependencies": "The match uses the natural number order and indexing of formal power series coefficients in Mathlib.",
+      "hypotheses": "The strict index lower bound applies after the hypotheses on the series and governs both assertions of the conjecture.",
+      "nonvacuity": "There are allowed indices in both classes. Four is outside the power class, and five is inside it.",
+      "quantifiers": "Each admissible series is tested at every natural index strictly greater than three. Those are exactly the integer indices strictly greater than three.",
+      "scope_and_credit": "The cutoff belongs to the second Comments item of the Hanna entry. The first Comments item poses the separate parity question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Exponent zero gives index two, which is outside the asserted range. Exponent one gives index five, which is inside.",
+      "clause": "remainder-one-equivalence",
+      "conclusion": "Both directions are present. The index belongs to the power class exactly when its coefficient has remainder one.",
+      "definitions": "The congruence is equality of the integer coefficient remainder to one modulo the positive integer nine. The power of four is computed in the index domain.",
+      "dependencies": "This clause uses the integer remainder operation, natural exponentiation, the coefficient map and the logical biconditional.",
+      "hypotheses": "The coefficient comes from the normalized integral series satisfying the composition equation and is taken at an index greater than three.",
+      "nonvacuity": "The signed OEIS note gives index five and coefficient nine hundred seventy-five. Its remainder is three, refuting the direction from the power class to remainder one.",
+      "quantifiers": "At each enabled index, the existence of a nonnegative integer exponent is the right side of a biconditional, expressed by a natural exponent in Lean.",
+      "scope_and_credit": "The equivalence is the conjecture in the second Comments item. Danial Asaria supplied its counterexample in the signed note dated July twenty-six, 2026.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index four is allowed and is outside the power class. Index five belongs to the power class, so the extra antecedent fails there.",
+      "clause": "divisibility-outside-power-class",
+      "conclusion": "A coefficient at an index outside the power class must be divisible by nine, as the second part of the conjunction.",
+      "definitions": "The same index class is used in both clauses. Integer divisibility by nine is the formal counterpart of the prose divisibility assertion.",
+      "dependencies": "Mathlib integer divisibility expresses that the coefficient is a multiple of nine, with ordinary negation on the index condition.",
+      "hypotheses": "The series and index restrictions are shared with the equivalence. The extra antecedent here says that the index has no exponent witness.",
+      "nonvacuity": "The fourth listed coefficient is one hundred seventeen. It gives an instance of the outside-class divisibility condition.",
+      "quantifiers": "The implication is asserted for each allowed index. It negates the full existential condition over nonnegative exponents.",
+      "scope_and_credit": "The closing words of the original conjecture supply this clause. The signed refutation applies to the conjunction through its equivalence clause.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d03c68d6e0128d126129908350534a7a9ba6882579b1165401fb4300dbd69211",
+  "repository": "lean4human/L4H-20261211-235741-BC48-HannaA396843CoefficientCongruencesModuloNine",
+  "reviewer_operation": "site-review-pCg_ZY6PHLUpmgwiNrAFrBHVjc4ajjOcWZZv6CD7CX8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript matches the full conjecture in the second Comments item of OEIS entry A396843. The entry heading and the Offset, Formula and Example sections anchor the defining identity, coefficient domain and normalization. The target applies the strict index bound to both the remainder-one equivalence and the divisibility implication for indices outside the power class. The first Comments item poses the separate parity conjecture. The signed note appended to the second item supplies the already recorded refutation and supports the prior-solution citation.",
+  "source_digest": "bba6d14759fbf8ef2987197af21962f2450091a3e9d8c474ec80685d2ec22aa8",
+  "target_id": "proposition"
+}
