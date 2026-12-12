@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-235741-BC48-HannaA396843CoefficientCongruencesModuloNine",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does the following hold for the series below? For every integer index $n>3$, $a(n)\\equiv 1\\pmod{9}$ if and only if $n=4^k+1$ for some nonnegative integer $k$. If there is no such $k$, then $9$ divides $a(n)$.",
+          "title": "Hanna’s modulo nine conjecture for OEIS A396843",
+          "value": "The conjecture proposes a classification of the coefficients of the normalized series by index and remainder upon division by nine."
+        },
+        "zh": {
+          "statement": "下述断言对下文定义的数列是否成立？对每个整数下标 $n>3$，$a(n)\\equiv 1\\pmod{9}$ 当且仅当存在非负整数 $k$ 使 $n=4^k+1$。若不存在这样的 $k$，则 $9$ 整除 $a(n)$。",
+          "title": "Hanna 关于 OEIS A396843 的模九猜想",
+          "value": "猜想按下标给出归一化级数的系数除以九所得余数的一种分类。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "The second item in the Comments section of OEIS entry A396843. The opening line of the Formula section and the first two lines of the Example section specify the generating series.",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna is credited as the entry author. Danial Asaria refuted the conjecture with a counterexample in the note dated July 26, 2026.",
+        "revision": "fa22834fba3ccc1025477d6ebf1ccecbefd90be7",
+        "sha256": "bba6d14759fbf8ef2987197af21962f2450091a3e9d8c474ec80685d2ec22aa8"
+      },
+      "state": "preparing",
+      "target_digest": "387add4706d544e76378c7324f24301fe965d4c099b9a6dee754fa1e88f85efc"
+    }
+  }
 }
