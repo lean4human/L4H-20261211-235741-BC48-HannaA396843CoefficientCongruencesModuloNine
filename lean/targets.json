@@ -24,6 +24,30 @@
           "value": "猜想按下标给出归一化级数的系数除以九所得余数的一种分类。"
         }
       },
+      "review": {
+        "boundary_cases": "The lower bound excludes indices through three. Exponent zero gives index two, while exponent one gives the allowed index five.",
+        "correspondence": {
+          "conclusion": "Remainder one is equivalent to the index being one more than a power of four with nonnegative integer exponent. Outside that class, nine is required to divide the coefficient.",
+          "correspondence": "The Lean proposition uses integer formal power series and the same composition, then states the biconditional and the outside-class implication as a conjunction.",
+          "definitions": "The entry heading gives the composition identity. The Formula and Example sections give the integer generating series starting at degree one with leading coefficient one.",
+          "hypotheses": "The series has zero constant coefficient, linear coefficient one and the stated composition identity. The coefficient question ranges over indices greater than three.",
+          "reviewer": "site-review-pCg_ZY6PHLUpmgwiNrAFrBHVjc4ajjOcWZZv6CD7CX8",
+          "scope": "The target preserves the conjecture in the second comment. Both residue clauses are included, and the refutation in the appended signed note is credited to Danial Asaria in the prior-solution reference.",
+          "source_statement": "The second Comments item of OEIS entry A396843 asks for an index classification of coefficient remainders modulo nine."
+        },
+        "dependencies": "The definitions use Mathlib integer arithmetic and formal power series with coefficient extraction and composition. The proposition has no dependency on a proof of the separate parity conjecture.",
+        "domains": "The coefficients lie in the integers and the indices above three coincide with the corresponding natural numbers. The exponents are nonnegative integers.",
+        "evidence": {
+          "audit_sha256": "defe6ff7c2ae3bea0a21dd096e35d87c02cfb913dad86efb0e607238790973e5",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d03c68d6e0128d126129908350534a7a9ba6882579b1165401fb4300dbd69211"
+        },
+        "nonvacuity": "In the normalized series the inner argument starts in degree two with leading coefficient one. Successive coefficient comparisons uniquely determine the integral series. The entry gives the needed coefficients for the signed example.",
+        "preparer": "site-publication-fa22834fba3ccc1025477d6ebf1ccecbefd90be7",
+        "reviewer": "site-review-pCg_ZY6PHLUpmgwiNrAFrBHVjc4ajjOcWZZv6CD7CX8",
+        "source_sha256": "bba6d14759fbf8ef2987197af21962f2450091a3e9d8c474ec80685d2ec22aa8",
+        "target_digest": "387add4706d544e76378c7324f24301fe965d4c099b9a6dee754fa1e88f85efc"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "fa22834fba3ccc1025477d6ebf1ccecbefd90be7",
         "sha256": "bba6d14759fbf8ef2987197af21962f2450091a3e9d8c474ec80685d2ec22aa8"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "387add4706d544e76378c7324f24301fe965d4c099b9a6dee754fa1e88f85efc"
     }
   }
